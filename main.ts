@@ -31,4 +31,10 @@ const roundTrip = readFileSync(outPath, "utf8");
 if (roundTrip !== ENTRY) {
   throw new Error("gate failed: round-trip read does not match entry");
 }
+if (roundTrip.endsWith("\n") || roundTrip.endsWith("\r")) {
+  throw new Error("gate failed: file must not end with a trailing newline");
+}
+if (ENTRY !== ENTRY.trim()) {
+  throw new Error("gate failed: entry must not start or end with whitespace");
+}
 console.log(`wrote ${chars} characters to ${outPath}`);
